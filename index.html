@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex Rivera — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F4EF;
+    --paper-raised:#FFFFFF;
+    --ink:#16212E;
+    --ink-soft:#4C5A68;
+    --line:#D9D4C6;
+    --brass:#A9793D;
+    --brass-dim: rgba(169,121,61,0.14);
+    --ok:#4C7A5A;
+    --serif: 'Source Serif 4', Georgia, serif;
+    --sans: 'IBM Plex Sans', -apple-system, sans-serif;
+    --mono: 'IBM Plex Mono', 'Courier New', monospace;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- Eyebrow / section labels ---------- */
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--brass);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+
+  /* ---------- Document header (signature element) ---------- */
+  header.doc{
+    border-bottom:1px solid var(--ink);
+    padding:28px 0 0;
+  }
+  .doc-meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    padding-bottom:14px;
+  }
+  .doc-status{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+  }
+  .dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--ok);
+    box-shadow:0 0 0 3px rgba(76,122,90,0.15);
+  }
+
+  .hero{
+    padding:64px 0 72px;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:clamp(40px, 6vw, 64px);
+    line-height:1.04;
+    letter-spacing:-0.01em;
+  }
+  .hero .role{
+    font-family:var(--mono);
+    font-size:15px;
+    color:var(--brass);
+    margin-top:14px;
+    letter-spacing:0.02em;
+  }
+  .hero p.summary{
+    max-width:560px;
+    margin-top:22px;
+    font-size:17px;
+    color:var(--ink-soft);
+  }
+  .hero-links{
+    margin-top:32px;
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+    font-family:var(--mono);
+    font-size:13px;
+  }
+  .hero-links a{
+    border-bottom:1px solid var(--line);
+    padding-bottom:2px;
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .hero-links a:hover{
+    border-color:var(--brass);
+    color:var(--brass);
+  }
+
+  section{
+    padding:56px 0;
+    border-bottom:1px solid var(--line);
+  }
+  section:last-of-type{ border-bottom:none; }
+
+  h2.section-title{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:28px;
+    margin-bottom:32px;
+  }
+
+  /* ---------- About ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+  }
+  .about-grid p{ color:var(--ink-soft); font-size:15.5px; }
+  .about-grid p + p{ margin-top:14px; }
+  .stat-block{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+    align-content:start;
+  }
+  .stat{
+    border-left:2px solid var(--brass);
+    padding-left:14px;
+  }
+  .stat .num{
+    font-family:var(--serif);
+    font-size:26px;
+    font-weight:700;
+  }
+  .stat .label{
+    font-family:var(--mono);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+
+  /* ---------- Projects (case file index) ---------- */
+  .case{
+    display:grid;
+    grid-template-columns:56px 1fr;
+    gap:24px;
+    padding:26px 0;
+    border-top:1px solid var(--line);
+  }
+  .case:first-of-type{ border-top:none; }
+  .case-index{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--brass);
+    padding-top:2px;
+  }
+  .case h3{
+    font-family:var(--serif);
+    font-size:21px;
+    font-weight:600;
+  }
+  .case .case-meta{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    margin-top:4px;
+  }
+  .case p.desc{
+    margin-top:12px;
+    color:var(--ink-soft);
+    font-size:15px;
+    max-width:640px;
+  }
+  .tags{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:14px;
+  }
+  .tag{
+    font-family:var(--mono);
+    font-size:11px;
+    padding:4px 9px;
+    background:var(--brass-dim);
+    color:var(--brass);
+    border-radius:3px;
+  }
+  .case-link{
+    display:inline-block;
+    margin-top:14px;
+    font-family:var(--mono);
+    font-size:12px;
+    border-bottom:1px solid var(--line);
+  }
+  .case-link:hover{ border-color:var(--brass); color:var(--brass); }
+
+  /* ---------- Experience (ledger) ---------- */
+  .ledger-row{
+    display:grid;
+    grid-template-columns:140px 1fr;
+    gap:24px;
+    padding:20px 0;
+    border-top:1px solid var(--line);
+  }
+  .ledger-row:first-of-type{ border-top:none; }
+  .ledger-when{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-soft);
+    padding-top:3px;
+  }
+  .ledger-row h3{
+    font-family:var(--serif);
+    font-size:18px;
+    font-weight:600;
+  }
+  .ledger-row .org{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--brass);
+    margin-top:2px;
+  }
+  .ledger-row p{
+    margin-top:8px;
+    color:var(--ink-soft);
+    font-size:14.5px;
+    max-width:600px;
+  }
+
+  /* ---------- Skills ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+  }
+  .skill-col h4{
+    font-family:var(--mono);
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--ink-soft);
+    margin-bottom:14px;
+  }
+  .skill-col ul{ list-style:none; }
+  .skill-col li{
+    font-size:14.5px;
+    padding:6px 0;
+    border-top:1px solid var(--line);
+  }
+  .skill-col li:first-child{ border-top:none; }
+
+  /* ---------- Contact ---------- */
+  .contact-box{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    padding:44px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:24px;
+  }
+  .contact-box h2{
+    font-family:var(--serif);
+    font-size:26px;
+    font-weight:600;
+    max-width:380px;
+  }
+  .contact-actions{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--mono);
+    font-size:13px;
+    padding:12px 20px;
+    border:1px solid var(--ink);
+    transition:background .15s ease, color .15s ease;
+  }
+  .btn.primary{ background:var(--ink); color:var(--paper); }
+  .btn.primary:hover{ background:var(--brass); border-color:var(--brass); }
+  .btn.ghost:hover{ background:var(--ink); color:var(--paper); }
+
+  footer{
+    padding:32px 0 48px;
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--ink-soft);
+    display:flex;
+    justify-content:space-between;
+  }
+
+  @media (max-width:700px){
+    .about-grid, .skills-grid{ grid-template-columns:1fr; }
+    .case, .ledger-row{ grid-template-columns:1fr; }
+    .case-index{ padding-top:0; }
+    .contact-box{ padding:28px; flex-direction:column; align-items:flex-start; }
+    .doc-meta{ flex-direction:column; gap:6px; align-items:flex-start; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="doc">
+    <div class="doc-meta">
+      <span>Portfolio / Rev. 2026</span>
+      <span class="doc-status"><span class="dot"></span>Available for select projects</span>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <h1>Alex Rivera</h1>
+    <div class="role">Software Engineer — Backend Systems &amp; Infrastructure</div>
+    <p class="summary">
+      I build reliable, well-instrumented systems: APIs that hold up under load,
+      data pipelines that don't wake anyone up at 3am, and infrastructure that's
+      boring in the best way. Based in Austin, TX — working with teams remotely.
+    </p>
+    <div class="hero-links">
+      <a href="mailto:alex.rivera@example.com">alex.rivera@example.com</a>
+      <a href="https://github.com/example" target="_blank" rel="noopener">github.com/example</a>
+      <a href="https://linkedin.com/in/example" target="_blank" rel="noopener">linkedin.com/in/example</a>
+      <a href="#projects">Résumé (PDF)</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="eyebrow">01 — About</div>
+    <div class="about-grid">
+      <div>
+        <p>
+          Seven years building backend systems for companies from seed-stage
+          startups to teams shipping at real scale. I care most about the parts
+          of engineering that don't show up in a demo: error handling, on-call
+          load, migration safety, and the read-me a teammate finds at 2am.
+        </p>
+        <p>
+          Most recently focused on distributed systems and developer tooling —
+          the kind of work that makes everyone else's week a little smoother.
+        </p>
+      </div>
+      <div class="stat-block">
+        <div class="stat"><div class="num">7</div><div class="label">Years shipping</div></div>
+        <div class="stat"><div class="num">12</div><div class="label">Systems in production</div></div>
+        <div class="stat"><div class="num">3</div><div class="label">Teams scaled 0→1</div></div>
+        <div class="stat"><div class="num">99.97%</div><div class="label">Best uptime, one year</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="eyebrow">02 — Selected Work</div>
+
+    <div class="case">
+      <div class="case-index">A1</div>
+      <div>
+        <h3>Ledger — real-time payments infrastructure</h3>
+        <div class="case-meta">Backend · Distributed Systems · 2024–2025</div>
+        <p class="desc">
+          Rebuilt a payments processing core handling 40M+ transactions monthly,
+          cutting p99 latency from 800ms to 90ms and eliminating a class of
+          double-processing bugs through idempotency guarantees at the queue layer.
+        </p>
+        <div class="tags">
+          <span class="tag">Go</span>
+          <span class="tag">Kafka</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">gRPC</span>
+        </div>
+        <a class="case-link" href="#" target="_blank" rel="noopener">View writeup →</a>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-index">A2</div>
+      <div>
+        <h3>Fieldglass — internal developer platform</h3>
+        <div class="case-meta">Platform · Developer Tooling · 2023</div>
+        <p class="desc">
+          Designed and led a self-serve deployment platform that took new-service
+          onboarding from a two-week ticket queue to a 20-minute self-service flow,
+          adopted by 30+ engineering teams in its first quarter.
+        </p>
+        <div class="tags">
+          <span class="tag">Kubernetes</span>
+          <span class="tag">Terraform</span>
+          <span class="tag">TypeScript</span>
+        </div>
+        <a class="case-link" href="#" target="_blank" rel="noopener">View writeup →</a>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-index">A3</div>
+      <div>
+        <h3>Northwind — search &amp; indexing service</h3>
+        <div class="case-meta">Backend · Search · 2021–2022</div>
+        <p class="desc">
+          Built a search service from scratch for a marketplace product, indexing
+          2M+ listings with sub-100ms query latency and typo-tolerant ranking
+          tuned from real user click data.
+        </p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Elasticsearch</span>
+          <span class="tag">Redis</span>
+        </div>
+        <a class="case-link" href="#" target="_blank" rel="noopener">View writeup →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="eyebrow">03 — Experience</div>
+
+    <div class="ledger-row">
+      <div class="ledger-when">2023 — Present</div>
+      <div>
+        <h3>Senior Software Engineer</h3>
+        <div class="org">Northbeam Systems</div>
+        <p>Leading the platform team responsible for internal developer tooling and deployment infrastructure across 30+ services.</p>
+      </div>
+    </div>
+
+    <div class="ledger-row">
+      <div class="ledger-when">2020 — 2023</div>
+      <div>
+        <h3>Software Engineer</h3>
+        <div class="org">Ledger Financial (fka Ledger Pay)</div>
+        <p>Owned the payments processing core; on-call lead for the highest-traffic service in the company.</p>
+      </div>
+    </div>
+
+    <div class="ledger-row">
+      <div class="ledger-when">2018 — 2020</div>
+      <div>
+        <h3>Software Engineer</h3>
+        <div class="org">Northwind Marketplace</div>
+        <p>Built search and discovery systems from a greenfield spec through to production scale.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="eyebrow">04 — Toolset</div>
+    <div class="skills-grid">
+      <div class="skill-col">
+        <h4>Languages</h4>
+        <ul>
+          <li>Go</li>
+          <li>Python</li>
+          <li>TypeScript</li>
+          <li>SQL</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h4>Infrastructure</h4>
+        <ul>
+          <li>Kubernetes</li>
+          <li>Terraform</li>
+          <li>AWS / GCP</li>
+          <li>Kafka</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h4>Data &amp; Storage</h4>
+        <ul>
+          <li>PostgreSQL</li>
+          <li>Redis</li>
+          <li>Elasticsearch</li>
+          <li>ClickHouse</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="eyebrow">05 — Contact</div>
+    <div class="contact-box">
+      <h2>Open to backend and infrastructure roles, and select consulting work.</h2>
+      <div class="contact-actions">
+        <a class="btn primary" href="mailto:alex.rivera@example.com">Email me</a>
+        <a class="btn ghost" href="https://linkedin.com/in/example" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Alex Rivera</span>
+    <span><a href="#top">Back to top ↑</a></span>
+  </footer>
+
+</div>
+
+</body>
+</html>
